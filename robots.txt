@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blackswanmaths.github.io/sitemap.xml

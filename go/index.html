@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'unsafe-inline'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening the lesson | Levy’s Suite</title>
+<meta name="theme-color" content="#0A2342">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2342'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23E0A800'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Verdana,sans-serif;background:#0A2342;color:#fff}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 14px;background:#0A2342}
+#bar[hidden]{display:none}
+#say{margin:0;flex:1;min-width:12em}
+#bar a{color:#fff}
+#bar button{font:inherit;min-height:36px;padding:4px 14px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+iframe{flex:1;width:100%;border:0;background:#fff}
+:focus-visible{outline:3px solid #E0A800;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="bar"><p id="say" role="status">Opening Levy’s Suite. The first time takes a moment.</p><a id="back" href="../topics/">All topics</a><button type="button" id="close">Hide this bar</button></div>
+<iframe id="app" title="Levy’s Suite for teachers" allow="fullscreen; clipboard-write" allowfullscreen></iframe>
+<noscript><p style="padding:14px">This page needs JavaScript. <a style="color:#fff" href="../teacher/">Open the teachers’ Suite</a>.</p></noscript>
+<script>
+(function () {
+  var LABEL = { homework: "Make a homework booklet (PDF)", deck: "Make the PowerPoint", book: "Make the student workbook (PDF)" };
+  var say = document.getElementById("say"), frame = document.getElementById("app"), bar = document.getElementById("bar");
+  var q = {}, parts = location.hash.replace(/^#/, "").split("&"), i, kv, tries = 0, timer;
+  for (i = 0; i < parts.length; i++) { kv = parts[i].split("="); if (kv.length === 2) { q[kv[0]] = kv[1]; } }
+  var id = /^[a-z0-9_]{2,60}$/.test(q.t || "") ? q.t : "", act = LABEL.hasOwnProperty(q["do"]) ? q["do"] : "";
+  document.getElementById("close").addEventListener("click", function () { bar.hidden = true; });
+  if (history.length > 1 && document.referrer && document.referrer.indexOf(location.origin) === 0) {
+    var back = document.getElementById("back");
+    back.textContent = "Back to the topic page";
+    back.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  }
+  function fail() { say.textContent = "The lesson could not be opened by itself. In the Suite, open Year level resources and search for the topic."; }
+  function show(w) {
+    var t = w.YL.byId(id);
+    if (!t) { say.textContent = "That lesson is not in this version of the Suite. Search for it under Year level resources."; return; }
+    w.__yl.goTopic(id);
+    setTimeout(function () {
+      var b = act ? w.document.querySelector('[data-ylmake="' + id + "|" + act + '"]') : null;
+      if (b) {
+        b.style.outline = "4px solid #E0A800"; b.style.outlineOffset = "3px";
+        try { b.scrollIntoView({ block: "center" }); } catch (e) { b.scrollIntoView(); }
+        b.focus({ preventScroll: true });
+        say.textContent = "Ready: " + t.name + ". Press the highlighted button, \u201c" + LABEL[act] + "\u201d.";
+      } else { say.textContent = "Ready: " + t.name + "."; }
+    }, 900);
+  }
+  function poll() {
+    var w = frame.contentWindow, ready = false;
+    try { ready = !!(w && w.__yl && w.YL && w.YL.byId && w.document.readyState === "complete"); } catch (e) { fail(); return; }
+    if (ready) { try { show(w); } catch (e) { fail(); } return; }
+    tries++;
+    if (tries === 80) { say.textContent = "Still loading Levy\u2019s Suite (it is a big file the first time)."; }
+    if (tries > 1200) { fail(); return; }
+    timer = setTimeout(poll, 250);
+  }
+  window.addEventListener("hashchange", function () { location.reload(); });
+  if (!id) { location.replace("../topics/"); return; }
+  frame.src = "../teacher/#yearlevel";
+  poll();
+})();
+</script>
+</body>
+</html>

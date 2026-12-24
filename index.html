@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; script-src 'sha256-FIrIYdvmx1cwek452wXUC6CqQE63zh1D6eUXto89LS4=' 'sha256-Zkf1f9ZtDzzJesRH4GirUyr4hQE8fiEruft8xysHbE8='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levy’s Suite: free maths for WA teachers and students</title>
+<meta name="description" content="Free maths for WA teachers and students, Pre-Kindy to Year 12. Use it in your browser, install it, or download the offline file.">
+<meta name="theme-color" content="#0A2342">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2342'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23E0A800'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+/* Chooser page. Old addresses such as index.html#download now live on the About page. A remembered choice goes straight in. Only one setting is stored here: levy-site-role. */
+(function () {
+  var h = location.hash, q = location.search, role = "";
+  if (/^#a=LA1-/.test(h)) { location.replace("student/" + h); return; }   /* a teacher's link to set work, opened at the front page */
+  if (h && h.length > 1 && !/^#(main|choose)$/.test(h)) { location.replace("about/" + h); return; }
+  try { role = localStorage.getItem("levy-site-role") || ""; } catch (e) { role = ""; }
+  if (/(^|[?&])choose=/.test(q)) { try { localStorage.removeItem("levy-site-role"); } catch (e) { /* ignore */ } return; }
+  if (role === "teacher" || role === "student") { location.replace(role + "/"); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./">Levy’s <span>Suite</span></a>
+<nav class="main" aria-label="Main"><a href="teacher/">Teachers’ Suite</a><a href="student/">Students’ Suite</a><a href="topics/">Topics</a><a href="videos/">Videos</a><a href="about/#download">Download</a><details class="aboutmenu"><summary>About</summary><ul><li><a href="about/">About Levy’s Suite</a></li><li><a href="about/#whatsnew">What’s new</a></li><li><a href="privacy-and-ai.html">Privacy and AI</a></li><li><a href="licence.html">Licence</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap" style="grid-template-columns:1fr">
+<div>
+<h1>Free maths for WA teachers and students</h1>
+<p class="lead">Tests, lessons, practice, games and adventures that follow the WA Curriculum, from Pre-Kindy to Year 12. Choose who you are and it opens in your browser. There is no account and nothing is uploaded.</p>
+<div class="choose" id="choose">
+<a class="pick" id="pick-teacher" href="teacher/" data-role="teacher"><strong>I’m a teacher</strong><span>Make tests, teach lessons, set work with a link, and print or share resources.</span></a>
+<a class="pick" id="pick-student" href="student/" data-role="student"><strong>I’m a student</strong><span>Do practice, tests, lessons, games and escape rooms. Open the link or code from your teacher.</span></a>
+</div>
+<p class="remember"><label><input type="checkbox" id="remember" checked> Remember my choice on this device. (You can switch any time from the settings in the Suite, or with <a href="?choose=1" style="color:#E8EEF8">this link</a>.)</label></p>
+<ul class="badges"><li>Works offline once opened</li><li>Nothing is uploaded</li><li>No account</li><li>No ads or tracking</li></ul>
+<p class="alsodl">Prefer a file you keep on your computer or a USB drive? <a href="about/#download" style="color:#fff">Download the offline version</a>. <a href="about/" style="color:#fff">About Levy’s Suite</a>.</p>
+<p class="alsodl"><a href="topics/" style="color:#fff">Browse maths topics by year level</a>: lessons, worksheets and PowerPoints, Pre-Kindy to Year 12.</p>
+</div>
+</div></div>
+<noscript><section><div class="wrap"><p>This page works best with JavaScript. You can go straight to <a href="teacher/">the teachers’ Suite</a> or <a href="student/">the students’ Suite</a>.</p></div></section></noscript>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>Levy’s Suite</strong> is free for teaching and learning, made by Jonathan Levy, a WA maths teacher. © 2026–2027 Jonathan Levy.</p>
+<p>Not made or endorsed by SCSA, ACARA, the Department of Education or any test authority.</p>
+<p><a href="licence.html">Licence</a> · <a href="privacy-and-ai.html">Privacy and AI</a> · <a href="credits.html">Credits</a> · <a href="about/">About</a></p>
+</div></footer>
+<script>
+(function () {
+  var r = document.getElementById("remember"), l = document.querySelectorAll("a.pick"), i;
+  function go(e) {
+    var role = this.getAttribute("data-role");
+    try { if (r && r.checked) { localStorage.setItem("levy-site-role", role); } else { localStorage.removeItem("levy-site-role"); } } catch (er) { /* private mode: just go */ }
+  }
+  for (i = 0; i < l.length; i++) { l[i].addEventListener("click", go); }
+})();
+</script>
+</body>
+</html>

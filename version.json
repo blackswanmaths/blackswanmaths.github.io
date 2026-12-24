@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "Levy’s Suite",
+  "version": "4.0.127",
+  "build": 127,
+  "date": "2026-12-24",
+  "whats_new": "29 new Year 11 and 12 lessons, tests checked and fixed, better workbooks and printouts, clearer wording, missions easier on phones, video links up to date",
+  "release_page": "https://github.com/Babushka93/levys-suite-site/releases/tag/v4.0.127",
+  "downloads": {
+    "teacher": {
+      "file": "Levys-Suite-4.0.html",
+      "url": "https://github.com/Babushka93/levys-suite-site/releases/latest/download/Levys-Suite-4.0.html",
+      "bytes": 50424329,
+      "sha256": "f92cd9e8004bab9ae77631c4a5df4679cf19b670eabcacb64b29e299b7566640"
+    },
+    "student": {
+      "file": "Levys-Student-Suite-4.0.html",
+      "url": "https://github.com/Babushka93/levys-suite-site/releases/latest/download/Levys-Student-Suite-4.0.html",
+      "bytes": 43979134,
+      "sha256": "d373af480bc05bec2c2b51862f85de7ba43104b9e20404db49d44889f0500ffc"
+    }
+  }
+}
